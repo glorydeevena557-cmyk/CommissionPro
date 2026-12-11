@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommissionPro | Agent Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div id="loginPage" class="login-page">
+    <div class="login-box">
+        <h1>Commission<span>Pro</span></h1>
+        <p>Welcome back! Please login.</p>
+
+        <label>Email Address</label>
+        <input type="email" id="loginEmail"
+               placeholder="Enter your email">
+
+        <label>Password</label>
+        <input type="password" id="loginPassword"
+               placeholder="Enter your password">
+
+        <button class="primary-btn" onclick="loginUser()">
+            Login
+        </button>
+
+        <p id="loginMessage"></p>
+    </div>
+</div>
+<aside class="sidebar">
+    <div class="brand">Commission<span>Pro</span></div>
+    <p class="menu-label">MAIN MENU</p>
+
+    <nav>
+        <a href="#dashboard" class="active">▦ Dashboard</a>
+        <a href="#agents">♙ Agent Management</a>
+        <a href="#commission">₹ Commission Calculator</a>
+        <a href="#payouts">⇧ Commission Payouts</a>
+        <a href="#reports">▤ Reports</a>
+    </nav>
+
+    <div class="sidebar-footer">Agent Management System</div>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Manage your agent commissions.</p>
+        </div>
+        <button class="primary-btn" onclick="addAgent()">+ Add Agent</button>
+    </header>
+
+    <section class="stats" id="dashboard">
+        <div class="card">
+            <p>Total Agents</p>
+            <h2 id="totalAgents">3</h2>
+            <span>Registered agents</span>
+        </div>
+
+        <div class="card">
+            <p>Total Commission</p>
+            <h2 id="totalCommission">₹45,000</h2>
+            <span>Overall commission</span>
+        </div>
+
+        <div class="card">
+            <p>Pending Payouts</p>
+            <h2 id="pendingPayouts">₹12,000</h2>
+            <span>Awaiting payment</span>
+        </div>
+
+        <div class="card">
+            <p>Paid Commission</p>
+            <h2 id="paidCommission">₹33,000</h2>
+            <span>Successfully paid</span>
+        </div>
+    </section>
+
+    <section class="panel" id="agents">
+        <div class="section-heading">
+            <div>
+                <h2>Agent Management</h2>
+                <p>Manage and track your agents.</p>
+            </div>
+        </div>
+
+        <input
+            type="text"
+            id="searchAgent"
+            placeholder="🔍 Search agent by name..."
+            oninput="searchAgents()"
+        >
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Agent Name</th>
+                        <th>Sales</th>
+                        <th>Commission</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="agentTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" id="commission">
+        <h2>Commission Calculator</h2>
+        <p>Calculate agent commission easily.</p>
+
+        <label>Agent Name</label>
+        <input type="text" id="agentName" placeholder="Enter agent name">
+
+        <label>Sales Amount (₹)</label>
+        <input type="number" id="salesAmount" placeholder="Enter sales amount" min="0">
+
+        <label>Commission Rate (%)</label>
+        <input type="number" id="rate" value="10" min="0" max="100">
+
+        <button class="primary-btn" onclick="calculateCommission()">
+            Calculate Commission
+        </button>
+
+        <h3 id="result">Commission: ₹0</h3>
+    </section>
+
+    <section class="panel" id="payouts">
+        <h2>Commission Payouts</h2>
+        <p>Manage pending commission payments.</p>
+
+        <div class="payout-info">
+            <div>
+                <span>Pending Amount</span>
+                <h2 id="payoutAmount">₹12,000</h2>
+            </div>
+            <button class="primary-btn" onclick="markPaid()">
+                Mark Payout as Paid
+            </button>
+        </div>
+
+        <p id="paymentStatus">Payment Status: Pending</p>
+    </section>
+<section class="panel" id="history">
+    <h2>Payment History</h2>
+    <p>Track completed commission payments.</p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Agent Name</th>
+                    <th>Amount</th>
+                    <th>Payment Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="paymentHistory">
+                <tr>
+                    <td>Rahul Sharma</td>
+                    <td>₹12,000</td>
+                    <td>11 Dec 2026</td>
+                    <td>Paid</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+    <section class="panel" id="reports">
+        <h2>Commission Reports</h2>
+        <p>Agent-wise commission performance.</p>
+        <div class="chart-container">
+            <canvas id="commissionChart"></canvas>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 CommissionPro | Agent Commission Management System
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
